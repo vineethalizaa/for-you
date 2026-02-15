@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: white;
+}
+
+/* COMMON */
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* PAGE 1 */
+#page1 {
+  background: linear-gradient(135deg, #ff4e8b, #ff7eb3);
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  padding: 40px;
+  border-radius: 20px;
+}
+
+.yes { background: #ff2f68; color: white; }
+.no { background: white; color: #ff2f68; position: absolute; }
+
+/* PAGE 2 */
+#page2 {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+video {
+  width: 80%;
+  max-width: 600px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+/* PAGE 3 */
+#page3 {
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+}
+
+#gameArea {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+}
+
+#heart {
+  position: absolute;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* PAGE 4 */
+#page4 {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+.message-box {
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 800px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="card">
+    <h1>happy birthday alizaa, would u like to stay with me forever?💘</h1>
+    <button class="yes" onclick="showPage(2)">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>For uuu babyyy ❤️</h1>
+  <video controls autoplay>
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support the video.
+  </video>
+  <br><br>
+  <button class="yes" onclick="showPage(3)">Next 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1>Catch My Heart 💖</h1>
+  <p>Score: <span id="score">0</span></p>
+
+  <div id="gameArea">
+    <div id="heart">❤️</div>
+  </div>
+
+  <button class="yes" onclick="showPage(4)">Finish 💞</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <div class="message-box">
+    <h1>I love u so much Alizaa ❤️</h1>
+    <p>
+      Hai tho tu meri heee<br>
+      Par din bhar din aur meri hoti jaa rahi hai<br>
+      Subah shaam raat, teri yaade mujhe sata rahi hai<br><br>
+
+      Kuch chot pahunchaye hai maine aapko<br>
+      Uski khed mujhe aaj bhi haiii<br>
+      Maaf karde mujhe meri maiya<br><br>
+
+      Tujhse hee juda hoon hamesha ke liyeee<br>
+      <b>Pyar mujhe sirf tujhse hee haiii ❤️</b>
+    </p>
+  </div>
+</div>
+
+<script>
+/* PAGE SWITCH */
+function showPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+}
+
+/* NO BUTTON ESCAPE */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* HEART GAME */
+const heart = document.getElementById("heart");
+const scoreEl = document.getElementById("score");
+let score = 0;
+let speed = 1500;
+
+function moveHeart() {
+  const x = Math.random() * (window.innerWidth - 50);
+  const y = Math.random() * (window.innerHeight - 150);
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+}
+
+heart.addEventListener("click", () => {
+  score++;
+  scoreEl.textContent = score;
+  speed = Math.max(400, speed - 100);
+  moveHeart();
+});
+
+setInterval(moveHeart, speed);
+</script>
+
+</body>
+</html>
